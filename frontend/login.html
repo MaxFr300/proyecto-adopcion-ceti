@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión | Huellitas CETI</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Huellitas<span>CETI</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Catálogo</a>
+      <a href="registro.html" class="btn btn-primario">Crear Cuenta</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="form-contenedor">
+      <h2 style="color: var(--secundario); margin-bottom: 0.4rem;">Bienvenido de vuelta</h2>
+      <p style="color: var(--texto-suave); margin-bottom: 1.5rem; font-size: 0.92rem;">
+        Ingresa tus datos para continuar con la adopción o gestionar tus mascotas.
+      </p>
+
+      <div id="mensaje-alerta" class="alerta-msg"></div>
+
+      <form id="form-login">
+        <div class="form-grupo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" placeholder="ejemplo@correo.com" required />
+        </div>
+
+        <div class="form-grupo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primario" style="width: 100%; margin-top: 0.5rem;">
+          Iniciar Sesión
+        </button>
+      </form>
+
+      <p style="text-align: center; margin-top: 1.2rem; font-size: 0.9rem;">
+        ¿Aún no tienes cuenta? <a href="registro.html" style="color: var(--primario); font-weight: 600;">Regístrate aquí</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
