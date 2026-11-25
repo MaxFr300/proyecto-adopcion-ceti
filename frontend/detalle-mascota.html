@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle de Mascota y Test de Compatibilidad</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Adopción CETI</a>
+    <nav id="nav-links">
+      <a href="index.html">Catálogo</a>
+      <a href="panel-solicitudes.html">Mis Solicitudes</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section id="ficha-mascota" class="card-detalle">
+      <p>Cargando información de la mascota...</p>
+    </section>
+
+    <section id="seccion-test" class="card-test oculto">
+      <h2>Test de Compatibilidad</h2>
+      <p>Responde estas 5 preguntas para calcular qué tan compatible eres con esta mascota.</p>
+
+      <form id="form-compatibilidad">
+        <div class="campo">
+          <label for="tipoVivienda">1. ¿Cuál es tu tipo de vivienda?</label>
+          <select id="tipoVivienda" required>
+            <option value="departamento">Departamento</option>
+            <option value="casa_sin_patio">Casa sin patio</option>
+            <option value="casa_con_patio">Casa con patio</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="tiempoDisponible">2. ¿Cuánto tiempo libre al día puedes dedicarle?</label>
+          <select id="tiempoDisponible" required>
+            <option value="poco">Poco (1-2 horas)</option>
+            <option value="moderado">Moderado (3-4 horas)</option>
+            <option value="mucho">Mucho (más de 4 horas)</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="tieneNinos">3. ¿Viven niños en tu hogar?</label>
+          <select id="tieneNinos" required>
+            <option value="false">No</option>
+            <option value="true">Sí</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="tieneOtrasMascotas">4. ¿Tienes otras mascotas actualmente?</label>
+          <select id="tieneOtrasMascotas" required>
+            <option value="false">No</option>
+            <option value="true">Sí</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="experienciaPrevia">5. ¿Tienes experiencia previa cuidando mascotas?</label>
+          <select id="experienciaPrevia" required>
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+
+        <div id="resultado-preview" class="badge-compatibilidad">
+          Compatibilidad estimada: <strong id="porcentaje-preview">--%</strong>
+        </div>
+
+        <div class="campo">
+          <label for="mensajeAdoptante">Mensaje para el Angelito (opcional):</label>
+          <textarea id="mensajeAdoptante" rows="3" placeholder="Cuéntale por qué quieres adoptarlo..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primario">Enviar Solicitud de Adopción</button>
+      </form>
+      <p id="mensaje-estado" class="alerta"></p>
+    </section>
+  </main>
+
+  <script src="js/compatibilidad.js"></script>
+</body>
+</html>
