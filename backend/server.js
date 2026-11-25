@@ -14,6 +14,8 @@ app.use(express.json());
 
 // Rutas de la API
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/mascotas', require('./routes/mascotaRoutes'));
 
 // Ruta de prueba
 app.get('/', (req, res) => {
