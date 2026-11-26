@@ -11,19 +11,19 @@ const registrarUsuario = async (req, res) => {
     return res.status(400).json({ errores: errores.array() });
   }
 
-  const { nombre, correo, password, rol, telefono, ubicacion, estiloVida } = req.body;
+  const { nombre, email, password, rol, telefono, ubicacion, estiloVida } = req.body;
 
   try {
-    // Verificar si el correo ya está registrado
-    let usuario = await Usuario.findOne({ correo });
+    // Verificar si el email ya está registrado
+    let usuario = await Usuario.findOne({ email });
     if (usuario) {
-      return res.status(400).json({ mensaje: 'El correo ya está registrado.' });
+      return res.status(400).json({ mensaje: 'El email ya está registrado.' });
     }
 
     // Crear instancia del usuario
     usuario = new Usuario({
       nombre,
-      correo,
+      email,
       password,
       rol,
       telefono,
@@ -47,7 +47,7 @@ const registrarUsuario = async (req, res) => {
       usuario: {
         id: usuario._id,
         nombre: usuario.nombre,
-        correo: usuario.correo,
+        email: usuario.email,
         rol: usuario.rol
       }
     });
@@ -64,10 +64,10 @@ const loginUsuario = async (req, res) => {
     return res.status(400).json({ errores: errores.array() });
   }
 
-  const { correo, password } = req.body;
+  const { email, password } = req.body;
 
   try {
-    const usuario = await Usuario.findOne({ correo });
+    const usuario = await Usuario.findOne({ email });
     if (!usuario) {
       return res.status(400).json({ mensaje: 'Credenciales inválidas.' });
     }
@@ -88,7 +88,7 @@ const loginUsuario = async (req, res) => {
       usuario: {
         id: usuario._id,
         nombre: usuario.nombre,
-        correo: usuario.correo,
+        email: usuario.email,
         rol: usuario.rol,
         estiloVida: usuario.estiloVida
       }
