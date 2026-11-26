@@ -32,11 +32,18 @@ document.getElementById('form-mascota').addEventListener('submit', async (e) => 
   const nuevaMascota = {
     nombre: document.getElementById('nombre').value.trim(),
     especie: document.getElementById('especie').value,
+    raza: document.getElementById('raza').value.trim() || 'Mestizo',
     tamano: document.getElementById('tamano').value,
     edad: document.getElementById('edad').value.trim(),
-    nivelEnergia: document.getElementById('nivelEnergia').value,
-    foto: document.getElementById('foto').value.trim(),
-    descripcion: document.getElementById('descripcion').value.trim()
+    ubicacion: document.getElementById('ubicacion').value.trim(),
+    imagen: document.getElementById('imagen').value.trim(),
+    descripcion: document.getElementById('descripcion').value.trim(),
+    requisitosCompatibilidad: {
+      espacioRequerido: document.getElementById('espacioRequerido').value,
+      nivelEnergia: document.getElementById('nivelEnergia').value,
+      conviveConNinos: document.getElementById('conviveConNinos').value === 'true',
+      conviveConOtrasMascotas: document.getElementById('conviveConOtrasMascotas').value === 'true'
+    }
   };
 
   try {
@@ -65,19 +72,29 @@ document.getElementById('form-mascota').addEventListener('submit', async (e) => 
   }
 });
 
-// 3. Cargar mascotas del panel
+// 3. Cargar únicamente las mascotas del angelito logueado
 async function cargarMascotasPanel() {
   const contenedor = document.getElementById('lista-mis-mascotas');
 
   try {
-    const res = await fetch(API_MASCOTAS);
+    const res = await fetch(`${API_MASCOTAS}/mis-mascotas`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
     const mascotas = await res.json();
 
-    // Filtrar por el angelito actual si el campo angelito/usuario viene poblado, o mostrar todas
+    if (!res.ok) {
+      contenedor.innerHTML = `<p style="color: #991b1b;">${mascotas.mensaje || 'Error al cargar tus mascotas.'}</p>`;
+      return;
+    }
+
+    // Filtro estricto por dueño (sin fallback que deje pasar publicaciones ajenas)
     const misMascotas = mascotas.filter((m) => {
-      if (!m.angelito) return true;
-      const idDueno = typeof m.angelito === 'object' ? m.angelito._id : m.angelito;
-      return idDueno === usuarioId;
+      const rawDueno = m.duenoId || m.angelitoId || m.usuarioId || m.angelito;
+      const idDueno = typeof rawDueno === 'object' && rawDueno !== null ? rawDueno._id : rawDueno;
+      return Boolean(idDueno) && String(idDueno) === String(usuarioId);
     });
 
     if (misMascotas.length === 0) {
@@ -87,8 +104,9 @@ async function cargarMascotasPanel() {
 
     contenedor.innerHTML = misMascotas
       .map((m) => {
-        const imagen = m.foto || 'https://placehold.co/400x300?text=Sin+Foto';
+        const imagen = m.imagen || 'https://placehold.co/400x300?text=Sin+Foto';
         const claseEstado = m.estado === 'disponible' ? 'badge-disponible' : 'badge-proceso';
+        const energia = m.requisitosCompatibilidad?.nivelEnergia || m.nivelEnergia || 'media';
 
         return `
           <article class="card-mascota">
@@ -98,7 +116,7 @@ async function cargarMascotasPanel() {
                 <h3>${m.nombre}</h3>
                 <span class="badge ${claseEstado}">${m.estado || 'disponible'}</span>
               </div>
-              <p class="card-meta">${m.especie} • ${m.tamano} • ${m.edad} • Energía: ${m.nivelEnergia || 'media'}</p>
+              <p class="card-meta">${m.especie} • ${m.tamano} • ${m.edad} • Energía: ${energia}</p>
               <p class="card-desc">${m.descripcion}</p>
 
               <div style="display: flex; flex-direction: column; gap: 0.5rem;">

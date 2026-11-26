@@ -3,23 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel de Solicitudes</title>
+  <title>Panel de Solicitudes | Huellitas CETI</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="navbar">
-    <a href="index.html" class="logo">Adopción CETI</a>
-    <nav>
-      <a href="index.html">Catálogo</a>
-      <a href="panel-solicitudes.html">Solicitudes</a>
+    <a href="index.html" class="logo">Huellitas<span>CETI</span></a>
+    <nav class="nav-links" id="nav-solicitudes">
+      <a href="index.html">Ver Catálogo</a>
+      <button id="btn-cerrar-sesion" class="btn btn-outline">Salir</button>
     </nav>
   </header>
 
   <main class="contenedor">
-    <h1 id="titulo-panel">Mis Solicitudes</h1>
-    <div id="lista-solicitudes" class="grid-solicitudes">
-      <p>Cargando solicitudes...</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+      <div>
+        <h1 id="titulo-panel" style="color: var(--secundario); font-size: 1.8rem; margin-bottom: 0.25rem;">Mis Solicitudes</h1>
+        <p id="subtitulo-panel" style="color: var(--texto-suave);">Consulta el estado y compatibilidad de tus procesos de adopción.</p>
+      </div>
     </div>
+
+    <div id="mensaje-solicitudes" class="alerta-msg"></div>
+
+    <section id="lista-solicitudes" class="grid-solicitudes">
+      <p style="color: var(--texto-suave);">Cargando solicitudes...</p>
+    </section>
   </main>
 
   <script src="js/solicitudes.js"></script>

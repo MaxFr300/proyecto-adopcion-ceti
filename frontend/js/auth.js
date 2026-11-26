@@ -12,14 +12,14 @@ if (formLogin) {
   formLogin.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const correo = document.getElementById('correo').value.trim();
+    const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
 
     try {
       const res = await fetch(`${API_AUTH}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ correo, password })
+        body: JSON.stringify({ email, password })
       });
 
       const data = await res.json();
@@ -59,8 +59,9 @@ if (formRegistro) {
 
     const datosUsuario = {
       nombre: document.getElementById('nombre').value.trim(),
-      correo: document.getElementById('correo').value.trim(),
+      email: document.getElementById('email').value.trim(),
       telefono: document.getElementById('telefono').value.trim(),
+      ubicacion: document.getElementById('ubicacion').value.trim(),
       rol: document.getElementById('rol').value,
       password: document.getElementById('password').value
     };

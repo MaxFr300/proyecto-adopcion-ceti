@@ -18,6 +18,7 @@ function renderizarMenu() {
     navMenu.innerHTML = `
       <span>Hola, <strong>${nombre || 'Angelito'}</strong></span>
       <a href="index.html">Catálogo</a>
+      <a href="panel-solicitudes.html">Solicitudes</a>
       <a href="panel-angelito.html" class="btn btn-secundario">Mi Panel</a>
       <button onclick="cerrarSesion()" class="btn btn-outline">Salir</button>
     `;
@@ -25,7 +26,7 @@ function renderizarMenu() {
     navMenu.innerHTML = `
       <span>Hola, <strong>${nombre || 'Adoptante'}</strong></span>
       <a href="index.html">Catálogo</a>
-      <a href="mis-solicitudes.html">Mis Solicitudes</a>
+      <a href="panel-solicitudes.html">Mis Solicitudes</a>
       <button onclick="cerrarSesion()" class="btn btn-outline">Salir</button>
     `;
   }
@@ -56,6 +57,8 @@ async function cargarMascotas() {
 // 3. Dibujar tarjetas en pantalla
 function mostrarMascotas(lista) {
   const contenedor = document.getElementById('catalogo-mascotas');
+  const rolActual = localStorage.getItem('rol');
+  const usuarioIdActual = localStorage.getItem('usuarioId');
 
   if (lista.length === 0) {
     contenedor.innerHTML = '<p>No hay mascotas registradas con esos filtros por el momento.</p>';
@@ -64,8 +67,24 @@ function mostrarMascotas(lista) {
 
   contenedor.innerHTML = lista
     .map((mascota) => {
-      const imagen = mascota.foto || 'https://placehold.co/400x300?text=Sin+Foto';
+      const imagen = mascota.imagen || 'https://placehold.co/400x300?text=Sin+Foto';
       const estadoClase = mascota.estado === 'disponible' ? 'badge-disponible' : 'badge-proceso';
+
+      // Extraer el ID del dueño (puede venir populado como objeto o como string)
+      const idDueno = typeof mascota.duenoId === 'object' && mascota.duenoId !== null
+        ? mascota.duenoId._id
+        : mascota.duenoId;
+
+      // Validar si el usuario actual es el Angelito dueño de esta publicación
+      const esSuPublicacion = rolActual === 'angelito' && String(idDueno) === String(usuarioIdActual);
+
+      const botonEliminar = esSuPublicacion
+        ? `
+          <button onclick="eliminarMascotaCatalogo('${mascota._id}')" class="btn" style="background-color: #fee2e2; color: #991b1b; width: 100%; margin-top: 0.5rem;">
+            Eliminar publicación
+          </button>
+        `
+        : '';
 
       return `
         <article class="card-mascota">
@@ -77,11 +96,13 @@ function mostrarMascotas(lista) {
             </div>
             <p class="card-meta">
               ${mascota.especie} • Tamaño ${mascota.tamano} • ${mascota.edad}
+              ${mascota.ubicacion ? `• 📍 ${mascota.ubicacion}` : ''}
             </p>
             <p class="card-desc">${mascota.descripcion || 'En busca de un hogar lleno de cariño.'}</p>
             <a href="detalle-mascota.html?id=${mascota._id}" class="btn btn-primario" style="text-align: center;">
               Conocer más
             </a>
+            ${botonEliminar}
           </div>
         </article>
       `;
@@ -89,7 +110,36 @@ function mostrarMascotas(lista) {
     .join('');
 }
 
-// 4. Filtros en tiempo real
+// 4. Eliminar publicación propia desde el catálogo
+async function eliminarMascotaCatalogo(id) {
+  const token = localStorage.getItem('token');
+  if (!token) return;
+
+  if (!confirm('¿Seguro que deseas eliminar esta publicación?')) return;
+
+  try {
+    const res = await fetch(`${API_URL}/${id}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.mensaje || 'No se pudo eliminar la publicación');
+      return;
+    }
+
+    cargarMascotas();
+  } catch (error) {
+    alert('Error de conexión con el servidor');
+    console.error(error);
+  }
+}
+
+// 5. Filtros en tiempo real
 function aplicarFiltros() {
   const especie = document.getElementById('filtro-especie').value.toLowerCase();
   const tamano = document.getElementById('filtro-tamano').value.toLowerCase();
