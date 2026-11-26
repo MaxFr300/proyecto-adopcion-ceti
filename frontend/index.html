@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huellitas CETI | Adopción Responsable</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Huellitas<span>CETI</span></a>
+    <nav class="nav-links" id="nav-menu">
+      <!-- Se llena dinámicamente desde js/index.js según la sesión -->
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="hero">
+      <h1>Encuentra a tu compañero ideal</h1>
+      <p>Conectamos angelitos rescatistas con hogares responsables mediante compatibilidad real.</p>
+    </section>
+
+    <section class="filtros">
+      <strong>Filtrar por:</strong>
+      <select id="filtro-especie">
+        <option value="">Todas las especies</option>
+        <option value="perro">Perros</option>
+        <option value="gato">Gatos</option>
+        <option value="otro">Otros</option>
+      </select>
+
+      <select id="filtro-tamano">
+        <option value="">Todos los tamaños</option>
+        <option value="pequeño">Pequeño</option>
+        <option value="mediano">Mediano</option>
+        <option value="grande">Grande</option>
+      </select>
+    </section>
+
+    <section id="catalogo-mascotas" class="grid-mascotas">
+      <p>Cargando peluditos disponibles...</p>
+    </section>
+  </main>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
