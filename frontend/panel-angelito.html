@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Angelito | Huellitas CETI</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Huellitas<span>CETI</span></a>
+    <nav class="nav-links">
+      <span id="saludo-angelito"></span>
+      <a href="index.html">Ver Catálogo</a>
+      <a href="panel-solicitudes.html">Solicitudes</a>
+      <button id="btn-cerrar-sesion" class="btn btn-outline">Salir</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+      <div>
+        <h1 style="color: var(--secundario); font-size: 1.8rem;">Panel de Rescatista</h1>
+        <p style="color: var(--texto-suave);">Publica peluditos en adopción y administra su estado actual.</p>
+      </div>
+    </div>
+
+    <div id="mensaje-panel" class="alerta-msg"></div>
+
+    <!-- Formulario para publicar nueva mascota -->
+    <section class="form-contenedor" style="max-width: 100%; margin-top: 0; margin-bottom: 2.5rem;">
+      <h2 style="color: var(--secundario); margin-bottom: 1rem; font-size: 1.3rem;">+ Publicar nueva mascota</h2>
+
+      <form id="form-mascota" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="nombre">Nombre de la mascota</label>
+          <input type="text" id="nombre" placeholder="Ej. Max" required />
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="especie">Especie</label>
+          <select id="especie" required>
+            <option value="Perro">Perro</option>
+            <option value="Gato">Gato</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="raza">Raza (opcional)</label>
+          <input type="text" id="raza" placeholder="Ej. Mestizo / Labrador" />
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="tamano">Tamaño</label>
+          <select id="tamano" required>
+            <option value="Pequeño">Pequeño</option>
+            <option value="Mediano">Mediano</option>
+            <option value="Grande">Grande</option>
+          </select>
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="edad">Edad aproximada</label>
+          <input type="text" id="edad" placeholder="Ej. 2 años / 5 meses" required />
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="ubicacion">Ubicación</label>
+          <input type="text" id="ubicacion" placeholder="Ej. Zapopan, Jalisco" required />
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="imagen">URL de la fotografía</label>
+          <input type="url" id="imagen" placeholder="https://ejemplo.com/perrito.jpg" required />
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="espacioRequerido">Espacio ideal (Compatibilidad)</label>
+          <select id="espacioRequerido" required>
+            <option value="departamento">Departamento</option>
+            <option value="casa_sin_patio">Casa sin patio</option>
+            <option value="casa_con_patio">Casa con patio</option>
+          </select>
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="nivelEnergia">Nivel de energía (Compatibilidad)</label>
+          <select id="nivelEnergia" required>
+            <option value="bajo">Bajo (Tranquilo / Hogareño)</option>
+            <option value="medio">Medio (Paseos diarios)</option>
+            <option value="alto">Alto (Muy activo / Juguetón)</option>
+          </select>
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="conviveConNinos">¿Convive con niños?</label>
+          <select id="conviveConNinos" required>
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+
+        <div class="form-grupo" style="margin-bottom: 0;">
+          <label for="conviveConOtrasMascotas">¿Convive con otras mascotas?</label>
+          <select id="conviveConOtrasMascotas" required>
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+
+        <div class="form-grupo" style="grid-column: 1 / -1; margin-bottom: 0;">
+          <label for="descripcion">Historia, temperamento y cuidados</label>
+          <textarea id="descripcion" rows="2" placeholder="Cuéntanos cómo se lleva con niños, otras mascotas o si está vacunado..." required></textarea>
+        </div>
+
+        <div style="grid-column: 1 / -1; text-align: right;">
+          <button type="submit" class="btn btn-primario">Publicar Mascota</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Listado de mascotas publicadas -->
+    <h2 style="color: var(--secundario); margin-bottom: 1rem; font-size: 1.4rem;">Mascotas Registradas</h2>
+    <section id="lista-mis-mascotas" class="grid-mascotas">
+      <p>Cargando mascotas...</p>
+    </section>
+  </main>
+
+  <script src="js/panel-angelito.js"></script>
+</body>
+</html>

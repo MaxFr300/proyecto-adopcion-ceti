@@ -1,0 +1,488 @@
+:root {
+  --primario: #ff7a59;
+  --primario-hover: #e86443;
+  --secundario: #2b4c7e;
+  --fondo: #f7f9fc;
+  --blanco: #ffffff;
+  --texto: #1e293b;
+  --texto-suave: #64748b;
+  --borde: #e2e8f0;
+  --exito: #10b981;
+  --alerta: #f59e0b;
+  --peligro: #ef4444;
+  --radio: 12px;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+/* Barra de Navegación */
+.navbar {
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--secundario);
+  text-decoration: none;
+}
+
+.navbar .logo span {
+  color: var(--primario);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+/* Enlaces normales del navbar (ej. Catálogo / papos) */
+.nav-links a:not(.btn) {
+  color: var(--texto, #1e293b);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:not(.btn):hover {
+  color: var(--primario, #f97316);
+}
+
+/* Botón dentro del navbar (ej. Mi Panel) */
+.nav-links a.btn,
+.nav-links a.btn:hover {
+  color: #ffffff;
+}
+
+.nav-links a:hover {
+  color: var(--primario);
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primario {
+  background-color: var(--primario);
+  color: var(--blanco);
+}
+
+.btn-primario:hover {
+  background-color: var(--primario-hover);
+}
+
+.btn-secundario {
+  background-color: var(--secundario);
+  color: var(--blanco);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--secundario);
+  color: var(--secundario);
+}
+
+/* Contenedor principal y Hero */
+.contenedor {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--secundario), #1e3557);
+  color: var(--blanco);
+  padding: 3rem 2rem;
+  border-radius: var(--radio);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.hero p {
+  color: #cbd5e1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Barra de filtros */
+.filtros {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--blanco);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.filtros select,
+.filtros input {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* Grid y Tarjetas de Mascotas */
+.grid-mascotas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-mascota {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.card-mascota:hover {
+  transform: translateY(-4px);
+}
+
+.card-mascota img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background-color: #e2e8f0;
+}
+
+.card-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.card-header h3 {
+  font-size: 1.25rem;
+  color: var(--secundario);
+}
+
+.badge {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.badge-disponible {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge-proceso {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.card-meta {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.8rem;
+}
+
+.card-desc {
+  font-size: 0.92rem;
+  margin-bottom: 1.2rem;
+  flex-grow: 1;
+}
+
+/* Formularios (para login, registro y panel) */
+.form-contenedor {
+  max-width: 450px;
+  margin: 3rem auto;
+  background: var(--blanco);
+  padding: 2rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.form-grupo {
+  margin-bottom: 1.1rem;
+}
+
+.form-grupo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.alerta-msg {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.alerta-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  display: block;
+}
+
+.alerta-exito {
+  background-color: #d1fae5;
+  color: #065f46;
+  display: block;
+}
+
+/* === DETALLE DE MASCOTA Y BANNER DE COMPATIBILIDAD === */
+.card-detalle {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+  .card-detalle {
+    grid-template-columns: 1fr;
+  }
+}
+
+.foto-detalle {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.info-detalle h1 {
+  color: var(--secundario, #1e293b);
+  font-size: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-detalle p {
+  color: var(--texto, #334155);
+  line-height: 1.6;
+  margin-bottom: 0.65rem;
+}
+
+.info-detalle ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.info-detalle ul li {
+  background: #f1f5f9;
+  color: var(--secundario, #1e293b);
+  padding: 0.4rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.banner-compatibilidad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid var(--primario, #f97316);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.porcentaje-pill {
+  background: var(--primario, #f97316);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+}
+
+/* === ENLACES Y BOTONES DEL NAVBAR === */
+.nav-links a:not(.btn) {
+  color: var(--texto, #1e293b);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:not(.btn):hover {
+  color: var(--primario, #f97316);
+}
+
+/* Botones sólidos dentro del navbar (Mi Panel, Registrarse) */
+.nav-links a.btn:not(.btn-outline),
+.nav-links a.btn:not(.btn-outline):hover {
+  color: #ffffff;
+}
+
+/* Botones con contorno dentro del navbar (Iniciar Sesión, Salir) */
+.nav-links .btn-outline,
+.nav-links .btn-outline:hover {
+  color: var(--secundario, #284b7a);
+}
+
+/* Efecto hover uniforme para todos los botones del navbar */
+.nav-links .btn {
+  transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.nav-links .btn:hover {
+  filter: brightness(0.88);
+}
+
+/* Botones con contorno dentro del navbar (Iniciar Sesión, Salir) */
+header .nav-links a.btn-outline,
+header .nav-links button.btn-outline,
+header .nav-links .btn-outline,
+header .nav-links .btn-outline:hover {
+  color: var(--secundario, #284b7a) !important;
+}
+
+/* === TARJETAS DEL PANEL DE SOLICITUDES === */
+.grid-solicitudes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-solicitud {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cabecera-card-solicitud {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.85rem;
+}
+
+.thumb-solicitud {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.info-bloque-solicitud {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--texto, #334155);
+}
+
+.acciones-solicitud {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.btn-aceptar,
+.btn-rechazar {
+  flex: 1;
+  border: none;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.btn-aceptar {
+  background: #16a34a;
+}
+
+.btn-rechazar {
+  background: #dc2626;
+}
+
+.btn-aceptar:hover,
+.btn-rechazar:hover {
+  filter: brightness(0.9);
+}

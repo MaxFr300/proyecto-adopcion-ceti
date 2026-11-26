@@ -8,7 +8,7 @@ router.post(
   '/registro',
   [
     check('nombre', 'El nombre es obligatorio').not().isEmpty(),
-    check('correo', 'Agrega un correo válido').isEmail(),
+    check('email', 'Agrega un email válido').isEmail(),
     check('password', 'La contraseña debe tener al menos 6 caracteres').isLength({ min: 6 }),
     check('rol', 'El rol debe ser adoptante o angelito').isIn(['adoptante', 'angelito']),
     check('telefono', 'El teléfono es obligatorio').not().isEmpty(),
@@ -21,7 +21,7 @@ router.post(
 router.post(
   '/login',
   [
-    check('correo', 'Agrega un correo válido').isEmail(),
+    check('email', 'Agrega un email válido').isEmail(),
     check('password', 'La contraseña es obligatoria').exists()
   ],
   loginUsuario
