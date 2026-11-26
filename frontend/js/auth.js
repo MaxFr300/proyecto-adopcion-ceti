@@ -1,4 +1,4 @@
-const API_AUTH = 'http://localhost:3000/api/auth';
+const API_AUTH = '/api/auth';
 
 function mostrarAlerta(texto, tipo) {
   const alerta = document.getElementById('mensaje-alerta');

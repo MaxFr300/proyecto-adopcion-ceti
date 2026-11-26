@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api/mascotas';
+const API_URL = '/api/mascotas';
 let todasLasMascotas = [];
 
 // 1. Configurar barra de navegación según el usuario logueado

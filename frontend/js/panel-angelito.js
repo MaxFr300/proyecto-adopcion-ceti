@@ -1,4 +1,4 @@
-const API_MASCOTAS = 'http://localhost:3000/api/mascotas';
+const API_URL = '/api/mascotas';
 const token = localStorage.getItem('token');
 const rol = localStorage.getItem('rol');
 const nombreUsuario = localStorage.getItem('nombre');
